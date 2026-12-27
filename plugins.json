@@ -1,0 +1,43 @@
+{
+  "_comment": "dsh-compat 的被保护插件清单。host/client 是 vendored 副本落点；extra 是我们改过、需要同步进 profile 运行时副本的其余文件。",
+  "targets": [
+    {
+      "id": "dsh-token-budget",
+      "root": "<workspace>/dsh-token-budget",
+      "host": "lib/compat.cjs",
+      "client": "lib/client.js",
+      "extra": ["lib/index.js", "lib/modules/token-budget.js", "lib/modules/home.js", "lib/modules/xsession.js", "lib/modules/session-read.js", "lib/modules/history.js", "lib/modules/new-context.js", "lib/modules/handover-digest.js", "lib/modules/history-index.js", "lib/modules/boundary.js", "package.json"]
+    },
+    {
+      "id": "dsh-rpc-fix",
+      "root": "<workspace>/dsh-rpc-fix",
+      "host": "lib/compat.cjs",
+      "extra": ["lib/index.js", "package.json"]
+    },
+    {
+      "id": "dsh-wsl-panel",
+      "root": "<home>/DSH/dsh-wsl-panel",
+      "host": "lib/compat.cjs",
+      "client": "lib/client.js",
+      "extra": ["lib/index.js", "package.json"]
+    },
+    {
+      "id": "dsh-skill-manager",
+      "root": "<home>/DSH/dsh-skill-manager",
+      "host": "lib/compat.cjs",
+      "client": "lib/client.js",
+      "extra": ["lib/index.js", "lib/center.js", "lib/checks.js", "lib/router.js", "lib/workspace.js", "package.json"]
+    },
+    {
+      "id": "dsh-dream",
+      "root": "<workspace>/dsh-dream",
+      "host": "lib/compat.cjs",
+      "extra": ["lib/index.js", "lib/api.js", "package.json", "cordis.patch.yml", "locale/en.json", "locale/zh.json"]
+    }
+  ],
+  "runtime": {
+    "profileRoot": "<DSH_HOME>/.dsh/profiles/desktop"
+  }
+}
+
+

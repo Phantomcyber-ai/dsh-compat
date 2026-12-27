@@ -1,0 +1,72 @@
+{
+  "name": "dsh-compat",
+  "icon": "./icon.svg",
+  "version": "0.1.8",
+  "description": "Compatibility safety layer for DeepSeek Harness plugins: probes nine host surfaces at runtime (RPC channel, RPC envelope, HTTP route, systemPrompt, tools, session writes, client slots, shell CSS, transport), prefers current interfaces and falls back to legacy ones, and records every active tier in a shared report; bin/preflight.mjs checks contracts before and after upgrades. Zero runtime dependencies.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    "./icon": "./icon.svg",
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./local": "./lib/local.cjs",
+    "./package.json": "./package.json",
+    "./locale/en.json": "./locale/en.json",
+    "./locale/zh.json": "./locale/zh.json"
+  },
+  "bin": {
+    "dsh-compat-preflight": "bin/preflight.mjs"
+  },
+  "files": [
+    "icon.svg",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/local.cjs",
+    "lib/client-helpers.js",
+    "lib/preflight-core.mjs",
+    "bin/preflight.mjs",
+    "tools/vendor-local.mjs",
+    "tools/verify.mjs",
+    "tools/fetch-kernel.ps1",
+    "tools/alpha-check.mjs",
+    "tools/changelog-check.mjs",
+    "tools/run-node.mjs",
+    "tools/run-node.ps1",
+    "tests/fallback.test.mjs",
+    "tests/client-entry.test.mjs",
+    "plugins.json",
+    "kernel-baseline.json",
+    "cordis.patch.yml",
+    "README.md",
+    "locale/en.json",
+    "locale/zh.json"
+  ],
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "compatibility",
+    "shim",
+    "fallback"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-runtime"
+      ],
+      "platform": "web"
+    },
+    "engines": {
+      "dsh": ">=0.1.2-rc.1"
+    }
+  }
+}
+
+

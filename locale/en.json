@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Compat layer",
+    "description": "Compatibility safety layer for DSH plugins: probes each host contract at runtime, prefers the current interface and falls back to legacy ones, and reports every active tier. Covers RPC channel and envelope, HTTP route, systemPrompt injection, tool registration, session writes, client slots, shell CSS and client transport; includes a preflight script for upgrades."
+  }
+}

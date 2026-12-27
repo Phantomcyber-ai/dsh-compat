@@ -1,0 +1,14 @@
+# dsh-compat — 兼容保险层（一行，无硬依赖）
+#
+# 只做三件事：①探测内核能力 ②把能力与降级函数注册成 cordis 服务 `compat`
+# ③周期性把「本进程实际启用了哪条降级路径」写进 %TEMP%\dsh-compat-report.json。
+#
+# 位次要求：放在 dsh.web-app 之后、任何业务插件之前（客户端模块图按 bundles 顺序装配）。
+# 与 dsh-rpc-fix 的关系：rpc-fix 仍在最前（它负责老接口的原型补丁），compat 不重复打补丁。
+- insert:
+    - id: dsh-compat
+      name: dsh-compat
+      config:
+        enabled: true
+        # 报告刷新间隔（毫秒，下限 2000）
+        reportIntervalMs: 15000
