@@ -364,3 +364,7 @@ whoami /groups | Select-String Mandatory          # 受限子进程必须是 Low
 | 0.1.5 | 2026-10-15 | **内核 0.2.1-alpha.4 预研适配**：① 新增 `resolveClientEntry()` —— 按 `exports["./client"]` **条件映射**解析内核客户端入口（alpha 把 `lib/client.js` 拆成 `client.node.js`/`client.browser.js`），preflight/alpha-check 不再写死文件名（修前假 FAIL 2 + 假 WATCH 1，修后 FAIL 0 / alpha-check 26/26）；② 修 preflight **默认路径假阳性**（`app.asar#dsh` 布局下用 `resources` 重拼 jsRoot → 31 项全红），改为直接用布局感知的 `jsRoot`；③ `fetch-kernel.ps1`：第三方 junction 源改 `kernel-mirror` 优先、受限会话 junction 失败自动**退化复制**、新增 `-CacheDir`、新增**依赖闭包 BFS 补齐**；④ alpha-check 的缺依赖判定补 `Cannot find module` 方言；⑤ 新增回归 `tests/client-entry.test.mjs`（16 项）；⑥ 文档新增 §6（工作区低完整性标签丢失的机制/诊断/修复）；基线刷新为在跑内核 0.2.0-rc.2（24 项取证全 true）。验证：preflight FAIL 0/40、alpha-check 26/26、verify 30/30、fallback 31/31、inject-effect 9/9、client-entry 16/16、vendor --check 7/7。 |
 | 0.1.4 | 2026-09-26 | 插件页简介按行呈现：新增 `locale/en+zh.json`（`meta.title`/`meta.description`），经 exports `./locale/*.json` 供内核 `readPluginMeta` 读取；版本同步 package.json / PLUGIN_VERSION / README。 |
 
+## 许可
+
+本项目采用 **MITNC-1.1（MIT + No Capture License）**，详见 `LICENSE`；属 source-available 自定义许可（非 OSI 认证开源许可），GitHub 显示为 Other，`package.json` 按 npm 规范标 `SEE LICENSE IN LICENSE`。
+
